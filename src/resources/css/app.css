@@ -7,3 +7,475 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/* ---------- Token warna ---------- */
+:root {
+    --bg: #f2f4f9;
+    --surface: #ffffff;
+    --surface-2: #f6f7fb;
+    --line: #e3e6ef;
+    --text: #141a30;
+    --muted: #646b85;
+    --faint: #9298b0;
+
+    --primary: #3d35c7;
+    --primary-hover: #322baa;
+    --primary-soft: #ebeaff;
+    --on-primary: #ffffff;
+
+    --income: #0a7c59;
+    --income-soft: #e2f5ee;
+    --expense: #d7254b;
+    --expense-soft: #fde8ed;
+
+    --hero-from: #181d45;
+    --hero-to: #3a2fb5;
+
+    --radius-card: 14px;
+    --radius-ctl: 10px;
+    --shadow-card: 0 1px 2px rgb(20 26 48 / 0.04), 0 4px 16px rgb(20 26 48 / 0.04);
+    --ring: 0 0 0 3px rgb(61 53 199 / 0.28);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0c0f1e;
+        --surface: #151a30;
+        --surface-2: #1b2140;
+        --line: #272d4c;
+        --text: #e9ebf7;
+        --muted: #9aa1c0;
+        --faint: #6d7498;
+
+        --primary: #7c78f4;
+        --primary-hover: #918df7;
+        --primary-soft: #23265a;
+        --on-primary: #0c0f1e;
+
+        --income: #3ed3a0;
+        --income-soft: #12332b;
+        --expense: #ff7a95;
+        --expense-soft: #3b1a26;
+
+        --hero-from: #1d2260;
+        --hero-to: #4a3fe0;
+
+        --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+        --ring: 0 0 0 3px rgb(124 120 244 / 0.4);
+    }
+}
+
+/* ---------- Dasar ---------- */
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-feature-settings: 'cv11', 'ss01';
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.55;
+}
+
+body.bg-gray-100 {
+    background: var(--bg);
+    color: var(--text);
+}
+
+::selection {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+:focus-visible {
+    outline: none;
+    box-shadow: var(--ring);
+    border-radius: var(--radius-ctl);
+}
+
+/* ---------- Pemetaan utility Tailwind ke token ---------- */
+.bg-white {
+    background: var(--surface);
+}
+.bg-gray-100 {
+    background: var(--surface-2);
+}
+.text-gray-400 {
+    color: var(--faint);
+}
+.text-gray-500,
+.text-gray-600 {
+    color: var(--muted);
+}
+.text-green-600 {
+    color: var(--income);
+}
+.text-red-500,
+.text-red-600 {
+    color: var(--expense);
+}
+.border,
+.border-b,
+.border-t,
+.border-gray-300 {
+    border-color: var(--line);
+}
+
+/* ---------- Navbar ---------- */
+body > nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--line);
+    box-shadow: none;
+}
+
+body > nav > div {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+}
+
+body > nav a {
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-ctl);
+    font-size: 0.925rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+body > nav a:hover {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+body > nav a.font-bold {
+    padding-left: 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--primary);
+}
+
+body > nav a.font-bold:hover {
+    background: transparent;
+    color: var(--primary-hover);
+}
+
+body > nav form button {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-ctl);
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+body > nav form button:hover {
+    border-color: var(--expense);
+    background: var(--expense-soft);
+    color: var(--expense);
+}
+
+/* ---------- Header halaman ---------- */
+body > header {
+    background: transparent;
+    border-bottom: 0;
+}
+
+body > header > div {
+    padding-top: 2rem;
+    padding-bottom: 0;
+}
+
+body > header h2 {
+    font-size: 1.6rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+
+/* ---------- Kartu ---------- */
+.rounded-xl {
+    border-radius: var(--radius-card);
+}
+
+.rounded-xl.shadow {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-card);
+}
+
+.rounded-xl.shadow h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* ---------- Dashboard: tiga kartu ringkasan ---------- */
+main .grid > div {
+    padding: 1.25rem 1.4rem;
+}
+
+main .grid > div > p:first-child {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+main .grid > div > p.text-2xl {
+    margin-top: 0.35rem;
+    font-size: 1.65rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Uang masuk & keluar: penanda warna di sisi kiri */
+main .grid > div:nth-child(1) {
+    border-left: 4px solid var(--income);
+}
+main .grid > div:nth-child(2) {
+    border-left: 4px solid var(--expense);
+}
+
+/* Sisa saldo: satu-satunya elemen yang dibuat menonjol */
+main .grid > div:nth-child(3) {
+    background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+    border-color: transparent;
+    color: #fff;
+}
+main .grid > div:nth-child(3) .text-gray-500 {
+    color: rgb(255 255 255 / 0.72);
+}
+main .grid > div:nth-child(3) p.text-2xl {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* ---------- Dashboard: transaksi terbaru ---------- */
+.rounded-xl.shadow .flex.justify-between.border-b {
+    align-items: center;
+    padding: 0.8rem 0;
+}
+.rounded-xl.shadow .flex.justify-between.border-b:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+.rounded-xl.shadow .flex.justify-between.border-b > div:last-child {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.text-xs.text-gray-400 {
+    margin-left: 0.4rem;
+}
+
+/* ---------- Form ---------- */
+label.block {
+    margin-bottom: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text);
+}
+
+input:not([type='checkbox']):not([type='hidden']),
+select {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-ctl);
+    font-size: 0.95rem;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input::placeholder {
+    color: var(--faint);
+}
+
+input:not([type='checkbox']):hover,
+select:hover {
+    border-color: var(--faint);
+}
+
+input:not([type='checkbox']):focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: var(--ring);
+    outline: none;
+}
+
+input[type='checkbox'] {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* Pesan error validasi */
+form p.text-red-600.text-sm {
+    padding: 0.6rem 0.8rem;
+    background: var(--expense-soft);
+    border-radius: var(--radius-ctl);
+}
+
+/* Halaman login & register */
+body.flex.items-center {
+    padding: 1.5rem 1rem;
+}
+body.flex.items-center form h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+body.flex.items-center form {
+    padding: 2rem;
+}
+body.flex.items-center form a {
+    font-weight: 600;
+    text-decoration: none;
+}
+body.flex.items-center form a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Tombol ---------- */
+button.bg-indigo-600,
+a.bg-indigo-600,
+a.bg-green-600,
+a.bg-red-600 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1.15rem;
+    border: 0;
+    border-radius: var(--radius-ctl);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.1s;
+}
+
+button.bg-indigo-600,
+a.bg-indigo-600 {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+button.bg-indigo-600:hover,
+a.bg-indigo-600:hover {
+    background: var(--primary-hover);
+}
+
+a.bg-green-600 {
+    background: var(--income);
+    color: var(--surface);
+}
+a.bg-green-600:hover {
+    filter: brightness(1.1);
+}
+
+a.bg-red-600 {
+    background: var(--expense);
+    color: var(--surface);
+}
+a.bg-red-600:hover {
+    filter: brightness(1.08);
+}
+
+button.bg-indigo-600:active,
+a.bg-green-600:active,
+a.bg-red-600:active {
+    transform: translateY(1px);
+}
+
+/* ---------- Tabel riwayat ---------- */
+.overflow-hidden {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+table thead {
+    background: var(--surface-2);
+}
+
+table th {
+    padding: 0.8rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+table td {
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
+}
+
+table tbody tr {
+    border-color: var(--line);
+    transition: background-color 0.12s;
+}
+table tbody tr:hover {
+    background: var(--surface-2);
+}
+
+/* Kolom jumlah */
+table td.text-green-600,
+table td.text-red-600 {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Tombol hapus */
+table td form button {
+    padding: 0.3rem 0.65rem;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+table td form button:hover {
+    background: var(--expense-soft);
+}
+
+/* ---------- Pagination (bawaan Laravel) ---------- */
+main nav[role='navigation'] svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 640px) {
+    body > header h2 {
+        font-size: 1.35rem;
+    }
+    main .grid > div:nth-child(3) p.text-2xl {
+        font-size: 1.75rem;
+    }
+    main .flex.gap-3 {
+        flex-direction: column;
+    }
+    table th,
+    table td {
+        padding: 0.7rem 0.75rem;
+    }
+}
+
+/* ---------- Aksesibilitas ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
