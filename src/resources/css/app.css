@@ -8,60 +8,75 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+/* =====================================================================
+   Gaya "Admin Dashboard": sidebar navy gelap, kartu statistik gradien,
+   panel putih berpinggiran lembut, tabel bersih.
+   Hanya CSS, tidak ada perubahan pada file Blade.
+   ===================================================================== */
+
 /* ---------- Token warna ---------- */
 :root {
-    --bg: #f2f4f9;
+    --bg: #eef2f9;
     --surface: #ffffff;
-    --surface-2: #f6f7fb;
-    --line: #e3e6ef;
-    --text: #141a30;
-    --muted: #646b85;
-    --faint: #9298b0;
+    --surface-2: #f4f6fb;
+    --line: #e4e9f2;
+    --text: #172036;
+    --muted: #64708b;
+    --faint: #98a2b8;
 
-    --primary: #3d35c7;
-    --primary-hover: #322baa;
-    --primary-soft: #ebeaff;
+    --primary: #5b4cf0;
+    --primary-hover: #4a3cdc;
+    --primary-soft: #ecebff;
     --on-primary: #ffffff;
 
-    --income: #0a7c59;
-    --income-soft: #e2f5ee;
-    --expense: #d7254b;
-    --expense-soft: #fde8ed;
+    --income: #0f9b6c;
+    --income-soft: #dff6ec;
+    --expense: #e5484d;
+    --expense-soft: #fde7e8;
 
-    --hero-from: #181d45;
-    --hero-to: #3a2fb5;
+    /* Sidebar (selalu gelap, seperti referensi) */
+    --side-from: #0b1437;
+    --side-to: #111c4e;
+    --side-text: #aab4d6;
+    --side-hover: rgb(255 255 255 / 0.07);
+    --side-width: 248px;
 
-    --radius-card: 14px;
+    /* Gradien kartu statistik */
+    --g-income: linear-gradient(135deg, #12b886 0%, #0a8f6a 100%);
+    --g-expense: linear-gradient(135deg, #ff8a4c 0%, #ee4d5d 100%);
+    --g-balance: linear-gradient(135deg, #7b5cff 0%, #4a37d6 100%);
+
+    --radius-card: 16px;
     --radius-ctl: 10px;
-    --shadow-card: 0 1px 2px rgb(20 26 48 / 0.04), 0 4px 16px rgb(20 26 48 / 0.04);
-    --ring: 0 0 0 3px rgb(61 53 199 / 0.28);
+    --shadow-card: 0 1px 2px rgb(23 32 54 / 0.04), 0 8px 24px rgb(23 32 54 / 0.06);
+    --ring: 0 0 0 3px rgb(91 76 240 / 0.28);
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --bg: #0c0f1e;
-        --surface: #151a30;
-        --surface-2: #1b2140;
-        --line: #272d4c;
-        --text: #e9ebf7;
-        --muted: #9aa1c0;
-        --faint: #6d7498;
+        --bg: #080d24;
+        --surface: #111836;
+        --surface-2: #172044;
+        --line: #232d58;
+        --text: #e8ecfa;
+        --muted: #98a3c7;
+        --faint: #66719a;
 
-        --primary: #7c78f4;
-        --primary-hover: #918df7;
-        --primary-soft: #23265a;
-        --on-primary: #0c0f1e;
+        --primary: #8b7fff;
+        --primary-hover: #a096ff;
+        --primary-soft: #232a66;
+        --on-primary: #080d24;
 
         --income: #3ed3a0;
-        --income-soft: #12332b;
-        --expense: #ff7a95;
-        --expense-soft: #3b1a26;
+        --income-soft: #11332b;
+        --expense: #ff7a85;
+        --expense-soft: #3b1a24;
 
-        --hero-from: #1d2260;
-        --hero-to: #4a3fe0;
+        --side-from: #050a1f;
+        --side-to: #0a1238;
 
-        --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
-        --ring: 0 0 0 3px rgb(124 120 244 / 0.4);
+        --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35);
+        --ring: 0 0 0 3px rgb(139 127 255 / 0.4);
     }
 }
 
@@ -103,8 +118,13 @@ body.bg-gray-100 {
     color: var(--faint);
 }
 .text-gray-500,
-.text-gray-600 {
+.text-gray-600,
+.text-gray-700,
+.text-gray-800 {
     color: var(--muted);
+}
+.bg-gray-200 {
+    background: var(--surface-2);
 }
 .text-green-600 {
     color: var(--income);
@@ -120,86 +140,225 @@ body.bg-gray-100 {
     border-color: var(--line);
 }
 
-/* ---------- Navbar ---------- */
-body > nav {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: color-mix(in srgb, var(--surface) 88%, transparent);
-    backdrop-filter: saturate(1.4) blur(10px);
-    border-bottom: 1px solid var(--line);
+/* ---------- Tata letak: sidebar kiri + area konten ---------- */
+@media (min-width: 900px) {
+    body:has(> nav) {
+        padding-left: var(--side-width);
+    }
+}
+
+/* ---------- Sidebar (nav) ---------- */
+body > nav.bg-white {
+    background: linear-gradient(180deg, var(--side-from), var(--side-to));
+    border: 0;
     box-shadow: none;
+    color: var(--side-text);
 }
 
-body > nav > div {
-    flex-wrap: wrap;
-    row-gap: 0.5rem;
+@media (min-width: 900px) {
+    body > nav.bg-white {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: var(--side-width);
+        z-index: 30;
+        overflow-y: auto;
+        border-right: 1px solid rgb(255 255 255 / 0.05);
+    }
+
+    body > nav > div {
+        max-width: none;
+        height: 100%;
+        margin: 0;
+        padding: 1.5rem 1rem 1.25rem;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: 1.5rem;
+    }
+
+    /* grup tautan */
+    body > nav > div > div:first-child {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+    }
+
+    /* grup user + logout */
+    body > nav > div > div:last-child {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.6rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgb(255 255 255 / 0.08);
+    }
 }
 
-body > nav a {
-    padding: 0.4rem 0.75rem;
-    border-radius: var(--radius-ctl);
-    font-size: 0.925rem;
+/* tautan sidebar */
+body > nav a,
+body > nav a.text-gray-600 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 12px;
+    font-size: 0.93rem;
     font-weight: 500;
-    color: var(--muted);
+    color: var(--side-text);
     text-decoration: none;
     transition: background-color 0.15s, color 0.15s;
 }
 
-body > nav a:hover {
-    background: var(--surface-2);
-    color: var(--text);
+body > nav a:hover,
+body > nav a.text-gray-600:hover {
+    background: var(--side-hover);
+    color: #fff;
 }
 
+/* ikon menu (mask SVG, ikut warna teks) */
+body > nav a:not(.font-bold)::before {
+    content: '';
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    background-color: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+body > nav a[href*='dashboard']::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1.5'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1.5'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1.5'/%3E%3C/svg%3E");
+}
+body > nav a[href*='transactions']::before {
+    --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6h13M8 12h13M8 18h13'/%3E%3Ccircle cx='3.5' cy='6' r='1'/%3E%3Ccircle cx='3.5' cy='12' r='1'/%3E%3Ccircle cx='3.5' cy='18' r='1'/%3E%3C/svg%3E");
+}
+
+/* merek / logo */
 body > nav a.font-bold {
-    padding-left: 0;
-    font-size: 1.02rem;
+    gap: 0.7rem;
+    margin-bottom: 0.9rem;
+    padding: 0.35rem 0.4rem;
+    font-size: 1rem;
     font-weight: 700;
+    line-height: 1.2;
     letter-spacing: -0.01em;
-    color: var(--primary);
+    color: #fff;
 }
-
 body > nav a.font-bold:hover {
     background: transparent;
-    color: var(--primary-hover);
+    color: #fff;
+}
+body > nav a.font-bold::before {
+    content: '';
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 11px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='6' width='19' height='14' rx='3'/%3E%3Cpath d='M2.5 10h19M16 15h2'/%3E%3C/svg%3E") center / 56% no-repeat, linear-gradient(135deg, #f6c453, #ee7a3c);
+    box-shadow: 0 6px 16px rgb(238 122 60 / 0.35);
 }
 
-body > nav form button {
-    padding: 0.4rem 0.8rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-ctl);
-    font-weight: 500;
-    color: var(--muted);
+/* user */
+body > nav span.text-gray-500 {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.5rem 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+    word-break: break-word;
+}
+body > nav span.text-gray-500::before {
+    content: '';
+    flex: none;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8'/%3E%3C/svg%3E") center / 55% no-repeat;
+}
+
+/* logout */
+body > nav form button,
+body > nav form button.text-red-600 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffb3b8;
     cursor: pointer;
-    transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+    transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
-
-body > nav form button:hover {
+body > nav form button:hover,
+body > nav form button.text-red-600:hover {
     border-color: var(--expense);
-    background: var(--expense-soft);
-    color: var(--expense);
+    background: rgb(229 72 77 / 0.16);
+    color: #fff;
 }
 
-/* ---------- Header halaman ---------- */
-body > header {
-    background: transparent;
-    border-bottom: 0;
+/* Layar kecil: sidebar berubah jadi bilah atas */
+@media (max-width: 899px) {
+    body > nav.bg-white {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+    }
+    body > nav > div {
+        flex-wrap: wrap;
+        row-gap: 0.5rem;
+        padding-top: 0.6rem;
+        padding-bottom: 0.6rem;
+    }
+    body > nav > div > div:first-child {
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+    body > nav a.font-bold {
+        margin-bottom: 0;
+    }
+    body > nav a {
+        padding: 0.45rem 0.7rem;
+    }
+    body > nav form button {
+        width: auto;
+        padding: 0.4rem 0.8rem;
+    }
+}
+
+/* ---------- Bilah judul halaman ---------- */
+body > header.bg-white {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 899px) {
+    body > header.bg-white {
+        position: static;
+    }
 }
 
 body > header > div {
-    padding-top: 2rem;
-    padding-bottom: 0;
+    padding-top: 1.1rem;
+    padding-bottom: 1.1rem;
 }
 
 body > header h2 {
-    font-size: 1.6rem;
+    font-size: 1.35rem;
     line-height: 1.2;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--text);
 }
 
-/* ---------- Kartu ---------- */
+/* ---------- Kartu / panel ---------- */
 .rounded-xl {
     border-radius: var(--radius-card);
 }
@@ -212,48 +371,66 @@ body > header h2 {
 
 .rounded-xl.shadow h3 {
     font-size: 1.05rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.01em;
 }
 
-/* ---------- Dashboard: tiga kartu ringkasan ---------- */
+/* ---------- Dashboard: tiga kartu statistik berwarna ---------- */
 main .grid > div {
-    padding: 1.25rem 1.4rem;
+    position: relative;
+    overflow: hidden;
+    min-height: 7.25rem;
+    padding: 1.2rem 1.4rem;
+    border: 0;
+    color: #fff;
+}
+
+main .grid > div:nth-child(1) {
+    background: var(--g-income);
+}
+main .grid > div:nth-child(2) {
+    background: var(--g-expense);
+}
+main .grid > div:nth-child(3) {
+    background: var(--g-balance);
 }
 
 main .grid > div > p:first-child {
-    font-size: 0.9rem;
-    font-weight: 500;
+    padding-right: 3rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: rgb(255 255 255 / 0.85);
 }
 
 main .grid > div > p.text-2xl {
-    margin-top: 0.35rem;
-    font-size: 1.65rem;
+    margin-top: 0.4rem;
+    font-size: 1.7rem;
     line-height: 1.2;
+    font-weight: 700;
     letter-spacing: -0.02em;
+    color: #fff;
     font-variant-numeric: tabular-nums;
 }
 
-/* Uang masuk & keluar: penanda warna di sisi kiri */
-main .grid > div:nth-child(1) {
-    border-left: 4px solid var(--income);
+/* lingkaran ikon di pojok kanan atas */
+main .grid > div::before {
+    content: '';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 12px;
+    background: rgb(255 255 255 / 0.2) center / 52% no-repeat;
 }
-main .grid > div:nth-child(2) {
-    border-left: 4px solid var(--expense);
+main .grid > div:nth-child(1)::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12l7 7 7-7'/%3E%3C/svg%3E");
 }
-
-/* Sisa saldo: satu-satunya elemen yang dibuat menonjol */
-main .grid > div:nth-child(3) {
-    background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
-    border-color: transparent;
-    color: #fff;
+main .grid > div:nth-child(2)::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M5 12l7-7 7 7'/%3E%3C/svg%3E");
 }
-main .grid > div:nth-child(3) .text-gray-500 {
-    color: rgb(255 255 255 / 0.72);
-}
-main .grid > div:nth-child(3) p.text-2xl {
-    font-size: 2rem;
-    font-weight: 700;
+main .grid > div:nth-child(3)::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='6' width='19' height='14' rx='3'/%3E%3Cpath d='M2.5 10h19M16 15h2'/%3E%3C/svg%3E");
 }
 
 /* ---------- Dashboard: transaksi terbaru ---------- */
@@ -265,32 +442,71 @@ main .grid > div:nth-child(3) p.text-2xl {
     border-bottom: 0;
     padding-bottom: 0;
 }
+.rounded-xl.shadow .flex.justify-between.border-b > div:first-child {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    font-weight: 500;
+}
+.rounded-xl.shadow .flex.justify-between.border-b > div:first-child::before {
+    content: '';
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-right: 0.7rem;
+    border-radius: 50%;
+    background: var(--faint);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--faint) 18%, transparent);
+}
+.rounded-xl.shadow .flex.justify-between.border-b:has(> .text-green-600) > div:first-child::before {
+    background: var(--income);
+    box-shadow: 0 0 0 4px var(--income-soft);
+}
+.rounded-xl.shadow .flex.justify-between.border-b:has(> .text-red-600) > div:first-child::before {
+    background: var(--expense);
+    box-shadow: 0 0 0 4px var(--expense-soft);
+}
 .rounded-xl.shadow .flex.justify-between.border-b > div:last-child {
-    font-weight: 600;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
 .text-xs.text-gray-400 {
-    margin-left: 0.4rem;
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    font-weight: 500;
+}
+
+/* Tombol aksi cepat */
+main .flex.gap-3 > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.3rem;
+    border-radius: 999px;
+    font-weight: 600;
+    box-shadow: 0 6px 16px rgb(23 32 54 / 0.12);
 }
 
 /* ---------- Form ---------- */
 label.block {
     margin-bottom: 0.35rem;
     font-size: 0.875rem;
-    font-weight: 500;
+    font-weight: 600;
     color: var(--text);
 }
 
 input:not([type='checkbox']):not([type='hidden']),
 select {
     width: 100%;
-    padding: 0.65rem 0.85rem;
-    background: var(--surface);
+    padding: 0.7rem 0.9rem;
+    background: var(--surface-2);
     color: var(--text);
     border: 1px solid var(--line);
     border-radius: var(--radius-ctl);
     font-size: 0.95rem;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
 }
 
 input::placeholder {
@@ -304,6 +520,7 @@ select:hover {
 
 input:not([type='checkbox']):focus,
 select:focus {
+    background: var(--surface);
     border-color: var(--primary);
     box-shadow: var(--ring);
     outline: none;
@@ -323,21 +540,30 @@ form p.text-red-600.text-sm {
     border-radius: var(--radius-ctl);
 }
 
-/* Halaman login & register */
+/* ---------- Halaman login & register ---------- */
 body.flex.items-center {
     padding: 1.5rem 1rem;
-}
-body.flex.items-center form h1 {
-    font-size: 1.6rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    background:
+        radial-gradient(60rem 30rem at 0% 0%, rgb(91 76 240 / 0.22), transparent 60%),
+        radial-gradient(50rem 28rem at 100% 100%, rgb(238 122 60 / 0.16), transparent 60%),
+        linear-gradient(180deg, var(--side-from), var(--side-to));
+    color: #fff;
 }
 body.flex.items-center form {
     padding: 2rem;
+    color: var(--text);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+}
+body.flex.items-center form h1 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 body.flex.items-center form a {
     font-weight: 600;
     text-decoration: none;
+    color: var(--primary);
 }
 body.flex.items-center form a:hover {
     text-decoration: underline;
@@ -351,7 +577,7 @@ a.bg-red-600 {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.65rem 1.15rem;
+    padding: 0.7rem 1.2rem;
     border: 0;
     border-radius: var(--radius-ctl);
     font-size: 0.95rem;
@@ -359,31 +585,27 @@ a.bg-red-600 {
     color: #fff;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color 0.15s, transform 0.1s;
+    transition: filter 0.15s, transform 0.1s, box-shadow 0.15s;
 }
 
 button.bg-indigo-600,
 a.bg-indigo-600 {
-    background: var(--primary);
-    color: var(--on-primary);
+    background: var(--g-balance);
+    color: #fff;
+    box-shadow: 0 6px 16px rgb(91 76 240 / 0.3);
 }
-button.bg-indigo-600:hover,
-a.bg-indigo-600:hover {
-    background: var(--primary-hover);
-}
-
 a.bg-green-600 {
-    background: var(--income);
-    color: var(--surface);
+    background: var(--g-income);
+    color: #fff;
 }
-a.bg-green-600:hover {
-    filter: brightness(1.1);
+a.bg-red-600 {
+    background: var(--g-expense);
+    color: #fff;
 }
 
-a.bg-red-600 {
-    background: var(--expense);
-    color: var(--surface);
-}
+button.bg-indigo-600:hover,
+a.bg-indigo-600:hover,
+a.bg-green-600:hover,
 a.bg-red-600:hover {
     filter: brightness(1.08);
 }
@@ -409,16 +631,18 @@ table thead {
 }
 
 table th {
-    padding: 0.8rem 1rem;
-    font-size: 0.85rem;
-    font-weight: 600;
+    padding: 0.85rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--muted);
     white-space: nowrap;
 }
 
 table td {
-    padding: 0.85rem 1rem;
-    font-size: 0.95rem;
+    padding: 0.9rem 1rem;
+    font-size: 0.93rem;
 }
 
 table tbody tr {
@@ -432,20 +656,105 @@ table tbody tr:hover {
 /* Kolom jumlah */
 table td.text-green-600,
 table td.text-red-600 {
-    font-weight: 600;
+    font-weight: 700;
     white-space: nowrap;
 }
 
 /* Tombol hapus */
 table td form button {
-    padding: 0.3rem 0.65rem;
-    border-radius: 8px;
-    font-weight: 500;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-weight: 600;
     cursor: pointer;
     transition: background-color 0.15s;
 }
 table td form button:hover {
     background: var(--expense-soft);
+}
+
+
+/* ---------- Form catat transaksi: warna mengikuti jenis ---------- */
+form:has(input[name='type'][value='income']) button.bg-indigo-600 {
+    background: var(--g-income);
+    box-shadow: 0 6px 16px rgb(15 155 108 / 0.3);
+}
+form:has(input[name='type'][value='expense']) button.bg-indigo-600 {
+    background: var(--g-expense);
+    box-shadow: 0 6px 16px rgb(238 77 93 / 0.3);
+}
+form:has(input[name='type']) {
+    border-top: 4px solid var(--primary);
+}
+form:has(input[name='type'][value='income']) {
+    border-top-color: var(--income);
+}
+form:has(input[name='type'][value='expense']) {
+    border-top-color: var(--expense);
+}
+
+/* ---------- Tabel riwayat: kolom jumlah rata kanan ---------- */
+table th:nth-child(4),
+table td:nth-child(4) {
+    text-align: right;
+}
+table th:nth-child(5),
+table td:nth-child(5) {
+    text-align: right;
+    width: 1%;
+}
+table td form {
+    display: flex;
+    justify-content: flex-end;
+}
+table td form button {
+    border: 1px solid var(--line);
+}
+table td form button:hover {
+    border-color: var(--expense);
+}
+
+/* ---------- Pagination Laravel (halaman Riwayat) ---------- */
+main nav[role='navigation'] a,
+main nav[role='navigation'] span[aria-disabled='true'] > span,
+main nav[role='navigation'] span[aria-current='page'] > span {
+    border-color: var(--line);
+    font-weight: 600;
+    transition: background-color 0.15s, color 0.15s;
+}
+main nav[role='navigation'] a {
+    color: var(--muted);
+}
+main nav[role='navigation'] a:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+main nav[role='navigation'] span[aria-current='page'] > span {
+    background: var(--g-balance);
+    border-color: transparent;
+    color: #fff;
+}
+main nav[role='navigation'] .shadow-sm {
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+/* Kartu grafik (Chart.js) untuk TODO di dashboard */
+.rounded-xl.shadow canvas {
+    width: 100% !important;
+    max-height: 320px;
+}
+
+/* Logo di halaman login & register */
+body.flex.items-center form::before {
+    content: '';
+    display: block;
+    width: 3.2rem;
+    height: 3.2rem;
+    margin: 0 auto 0.25rem;
+    border-radius: 16px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='6' width='19' height='14' rx='3'/%3E%3Cpath d='M2.5 10h19M16 15h2'/%3E%3C/svg%3E") center / 54% no-repeat, linear-gradient(135deg, #f6c453, #ee7a3c);
+    box-shadow: 0 10px 24px rgb(238 122 60 / 0.4);
 }
 
 /* ---------- Pagination (bawaan Laravel) ---------- */
@@ -457,10 +766,7 @@ main nav[role='navigation'] svg {
 /* ---------- Responsif ---------- */
 @media (max-width: 640px) {
     body > header h2 {
-        font-size: 1.35rem;
-    }
-    main .grid > div:nth-child(3) p.text-2xl {
-        font-size: 1.75rem;
+        font-size: 1.2rem;
     }
     main .flex.gap-3 {
         flex-direction: column;
