@@ -6,7 +6,7 @@
     <title>Login</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+<body class="bg-gray-100 min-h-screen flex items-center justify-center" bgcolor="lightblue">
     <form method="POST" action="{{ route('login') }}" class="bg-white p-8 rounded-xl shadow w-full max-w-sm space-y-4">
         @csrf
         <h1 class="text-2xl font-bold text-center">Student Expense Tracker</h1>
